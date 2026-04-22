@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mindset.real.talk | Content Studio</title>
+    <meta
+      name="description"
+      content="Luxury Content Studio fuer mindset.real.talk: virale Hooks, Reels, Captions, CTA, Hashtags und Bildideen fuer Instagram."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+    <div class="noise"></div>
+
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">mindset.real.talk</span>
+          <h1>Luxury Content Studio fuer virale Mindset- und Relationship-Posts</h1>
+          <p class="hero-text">
+            Generiere taeglich Hooks, Reel-Texte, Captions, CTA, Hashtags,
+            Bildideen und Videoideen im Look deiner Brand: schwarz, weiss, gold
+            und maximal emotional.
+          </p>
+
+          <div class="hero-stats">
+            <article class="stat-card">
+              <strong id="topic-count">0</strong>
+              <span>Themenwelten</span>
+            </article>
+            <article class="stat-card">
+              <strong>5</strong>
+              <span>Tonalitaeten</span>
+            </article>
+            <article class="stat-card">
+              <strong>4</strong>
+              <span>Content-Arten</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero-brief panel">
+          <div class="panel-heading">
+            <div>
+              <span class="label">Daily Brief</span>
+              <h2>Content-Radar fuer heute</h2>
+            </div>
+            <button class="ghost-button" id="refresh-daily" type="button">
+              Neu mischen
+            </button>
+          </div>
+          <div id="daily-suggestions" class="daily-grid"></div>
+        </aside>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel control-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="label">Generator</span>
+              <h2>Dein Content-Setup</h2>
+            </div>
+          </div>
+
+          <form id="generator-form" class="generator-form">
+            <label class="field field-full">
+              <span>Thema</span>
+              <input
+                id="theme-input"
+                name="theme"
+                type="text"
+                placeholder="z. B. Bindungsangst"
+                autocomplete="off"
+              />
+            </label>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Sprache</span>
+                <select id="language-input" name="language">
+                  <option value="de">Deutsch</option>
+                  <option value="en">Englisch</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Tonalitaet</span>
+                <select id="tone-input" name="tone">
+                  <option value="emotional">emotional</option>
+                  <option value="hart">hart</option>
+                  <option value="ruhig">ruhig</option>
+                  <option value="tief">tief</option>
+                  <option value="viral">viral</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Textlaenge</span>
+                <select id="length-input" name="length">
+                  <option value="kurz">kurz</option>
+                  <option value="mittel">mittel</option>
+                  <option value="lang">lang</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Content-Art</span>
+                <select id="type-input" name="contentType">
+                  <option value="reel">Reel</option>
+                  <option value="post">Post</option>
+                  <option value="story">Story</option>
+                  <option value="karussell">Karussell</option>
+                </select>
+              </label>
+
+              <label class="field field-full">
+                <span>Ziel</span>
+                <select id="goal-input" name="goal">
+                  <option value="reichweite">mehr Reichweite</option>
+                  <option value="saves">mehr Saves</option>
+                  <option value="kommentare">mehr Kommentare</option>
+                  <option value="shares">mehr Shares</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="action-row">
+              <button class="primary-button" type="submit">Content erstellen</button>
+              <button class="secondary-button" id="random-theme" type="button">
+                Zufallsthema
+              </button>
+            </div>
+          </form>
+
+          <div class="ai-config">
+            <div class="panel-heading compact">
+              <div>
+                <span class="label">OpenAI Live</span>
+                <h3>KI-Generierung aktivieren</h3>
+              </div>
+            </div>
+
+            <label class="toggle-row" for="live-mode-input">
+              <input id="live-mode-input" type="checkbox" />
+              <span>Live-Modus ueber OpenAI verwenden</span>
+            </label>
+
+            <label class="field">
+              <span>OpenAI API-Key</span>
+              <input
+                id="api-key-input"
+                type="password"
+                placeholder="sk-..."
+                autocomplete="off"
+              />
+            </label>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Modell</span>
+                <select id="model-input" name="model">
+                  <option value="gpt-5-mini">gpt-5-mini</option>
+                  <option value="gpt-5">gpt-5</option>
+                  <option value="gpt-5-nano">gpt-5-nano</option>
+                </select>
+              </label>
+
+              <label class="toggle-row compact" for="remember-key-input">
+                <input id="remember-key-input" type="checkbox" />
+                <span>API-Key lokal merken</span>
+              </label>
+            </div>
+
+            <p class="field-note">
+              Sicherer Weg: `OPENAI_API_KEY` im lokalen Server setzen. Das Eingabefeld ist optional.
+            </p>
+            <div id="api-status" class="status-box">
+              Live-Modus aus. Die App nutzt aktuell den lokalen Premium-Generator.
+            </div>
+          </div>
+
+          <div class="suggestion-block">
+            <div class="panel-heading compact">
+              <div>
+                <span class="label">Themenvorschlaege</span>
+                <h3>Nische-Quick Picks</h3>
+              </div>
+            </div>
+            <div id="topic-suggestions" class="chip-wrap"></div>
+          </div>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="panel-heading result-heading">
+            <div>
+              <span class="label">Ausgabe</span>
+              <h2 id="result-title">Content fuer heute</h2>
+            </div>
+
+            <div class="mini-meta" id="result-meta"></div>
+          </div>
+
+          <div class="result-toolbar">
+            <button class="ghost-button" id="new-variant" type="button">
+              Neue Variante
+            </button>
+            <button class="ghost-button" id="harder-version" type="button">
+              Haertere Version
+            </button>
+            <button class="ghost-button" id="emotional-version" type="button">
+              Emotionalere Version
+            </button>
+            <button class="ghost-button" id="english-version" type="button">
+              Englische Version
+            </button>
+            <button class="ghost-button" id="viral-hook" type="button">
+              Mehr virale Hook
+            </button>
+          </div>
+
+          <div class="save-toolbar">
+            <button class="secondary-button" id="save-current" type="button">
+              In Liste speichern
+            </button>
+            <button class="secondary-button" id="favorite-current" type="button">
+              Als Favorit speichern
+            </button>
+          </div>
+
+          <div id="result-status" class="status-box">
+            Bereit fuer neue Inhalte.
+          </div>
+
+          <div id="result-grid" class="result-grid"></div>
+        </section>
+      </main>
+
+      <section class="panel saved-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="label">Library</span>
+            <h2>Gespeicherte Content-Ideen</h2>
+          </div>
+
+          <div class="filter-row">
+            <button class="filter-chip active" data-filter="all" type="button">
+              Alle
+            </button>
+            <button class="filter-chip" data-filter="favorites" type="button">
+              Favoriten
+            </button>
+          </div>
+        </div>
+
+        <div id="saved-list" class="saved-list"></div>
+      </section>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
